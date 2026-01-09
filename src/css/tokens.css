@@ -1,0 +1,102 @@
+/* 
+  Design Tokens
+  Color Space: OKLCH
+  Logic: Semantic Application & Fluid Typography
+*/
+
+:root {
+  /* --- PALETA DE COLORES (OKLCH) --- */
+
+  /* Hues (Matices) */
+  --hue-sonic: 260;
+  /* Azul Profundo/Morado Eléctrico (Tema Principal) */
+
+  /* --- Hues: Personajes --- */
+  /* Heroe */
+  --hue-shadow: 10;
+  /* Negro/Rojo (Rojo Sangre para acentos) */
+
+  /* Enemigos (Niveles) */
+  --hue-tails: 75;
+  /* Amarillo Naranja (Nivel 1) */
+  --hue-espio: 320;
+  /* Fucsia/Violeta (Nivel 2.1) */
+  --hue-vector: 145;
+  /* Verde Cocodrilo (Nivel 2.2) */
+  --hue-knuckles: 35;
+  /* Rojo Intenso (Nivel 2.3) */
+  --hue-silver: 200;
+  /* Cián/Plata (Nivel 3.1) */
+  --hue-chaos: 190;
+  /* Azul Agua Cristalino (Nivel 3.2) */
+  --hue-metal: 250;
+  /* Azul Metálico (Nivel 3.3) */
+  --hue-exe: 0;
+  /* Rojo Oscuro/Negro (Nivel 3.4) */
+  --hue-eggman: 25;
+  /* Rojo Imperio (Nivel 3.5) */
+  --hue-infinite: 340;
+  /* Rojo/Negro Fantasma (Nivel 4) */
+  --hue-sonic-classic: 255;
+  /* Azul Sonic Clásico (Nivel 5) */
+
+  /* Colores Semánticos con light-dark() para modo automático */
+
+  /* Superficies */
+  --surface-1: light-dark(oklch(98% 0.01 var(--hue-sonic)), oklch(15% 0.03 var(--hue-sonic)));
+  --surface-2: light-dark(oklch(95% 0.02 var(--hue-sonic)), oklch(20% 0.04 var(--hue-sonic)));
+  --surface-card: light-dark(oklch(100% 0 0), oklch(25% 0.05 var(--hue-sonic)));
+
+  /* Texto */
+  --text-1: light-dark(oklch(15% 0.05 var(--hue-sonic)), oklch(98% 0.02 var(--hue-sonic)));
+  --text-2: light-dark(oklch(35% 0.05 var(--hue-sonic)), oklch(80% 0.05 var(--hue-sonic)));
+  --text-dim: light-dark(oklch(50% 0.05 var(--hue-sonic)), oklch(60% 0.05 var(--hue-sonic)));
+
+  /* Marca / Acción */
+  --brand-primary: oklch(55% 0.25 var(--hue-sonic));
+  --brand-secondary: oklch(75% 0.20 var(--hue-tails));
+  --brand-accent: oklch(55% 0.25 var(--hue-knuckles));
+
+  /* Feedback */
+  --color-success: oklch(65% 0.2 var(--hue-emerald));
+  --color-error: oklch(60% 0.25 20);
+  --color-warning: oklch(85% 0.2 85);
+
+  /* --- TIPOGRAFÍA (Fluida) --- */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Impact', 'Arial Black', var(--font-sans);
+  /* Provisional hasta importar fuente */
+
+  /* Fluid Type Scale (Usando clamp para responsive sin media queries) */
+  --size-step-0: clamp(1rem, 0.96rem + 0.22vw, 1.13rem);
+  --size-step-1: clamp(1.25rem, 1.16rem + 0.43vw, 1.50rem);
+  --size-step-2: clamp(1.56rem, 1.41rem + 0.76vw, 2.00rem);
+  --size-step-3: clamp(1.95rem, 1.71rem + 1.24vw, 2.66rem);
+  --size-step-4: clamp(2.44rem, 2.05rem + 1.93vw, 3.55rem);
+  --size-step-5: clamp(3.05rem, 2.45rem + 2.91vw, 4.73rem);
+
+  /* --- ESPACIADO (Spacing) --- */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+
+  /* --- BORDES & SOMBRAS --- */
+  --radius-s: 0.5rem;
+  --radius-m: 1rem;
+  --radius-round: 1e5px;
+  /* Pill shape */
+
+  --shadow-1: 0 4px 6px -1px oklch(0% 0 0 / 10%), 0 2px 4px -1px oklch(0% 0 0 / 6%);
+  --shadow-glow-sonic: 0 0 15px oklch(60% 0.3 var(--hue-sonic) / 50%);
+  --shadow-card: 0 10px 15px -3px oklch(0% 0 0 / 10%);
+
+  /* --- ANIMACIONES --- */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Bouncy para niños */
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --duration-short: 200ms;
+  --duration-medium: 400ms;
+}

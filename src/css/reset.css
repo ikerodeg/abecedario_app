@@ -1,0 +1,100 @@
+/* 
+  Modern CSS Reset
+  Optimized for latest browser standards (2024-2025)
+*/
+
+/* Box Sizing & Defaults */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Root defaults */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  block-size: 100%;
+}
+
+/* Body defaults */
+body {
+  min-block-size: 100dvb;
+  /* Dynamic Viewport Block size */
+  line-height: 1.5;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove default margins for structural clarity */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+/* Typography Improvements */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  /* Estético para títulos */
+  line-height: 1.1;
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+  /* Evita huérfanas en párrafos */
+}
+
+/* Image Handling */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Form Elements Inheritance */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* List cleanups */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

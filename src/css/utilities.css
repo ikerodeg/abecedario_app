@@ -1,0 +1,83 @@
+/* 
+  Utility Classes
+  Focus: Modern Layout Patterns & Logical Properties
+*/
+
+/* --- Layout Wrappers --- */
+.container {
+  inline-size: min(100% - var(--space-s), 1200px);
+  margin-inline: auto;
+}
+
+.flow>*+* {
+  margin-block-start: var(--space-s);
+}
+
+.flow-l>*+* {
+  margin-block-start: var(--space-l);
+}
+
+/* --- Centering --- */
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-center {
+  display: grid;
+  place-items: center;
+}
+
+/* --- Text Utilities --- */
+.text-center {
+  text-align: center;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- Visibility & A11y --- */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Interactive --- */
+.clickable {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Surface colors helper --- */
+.bg-surface-1 {
+  background-color: var(--surface-1);
+  color: var(--text-1);
+}
+
+.bg-surface-2 {
+  background-color: var(--surface-2);
+  color: var(--text-1);
+}

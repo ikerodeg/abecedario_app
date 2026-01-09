@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura del Abecedario</title>
+
+  <!-- Meta Etiquetas Modernas -->
+  <meta name="description" content="Juego educativo para aprender el abecedario.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- CSP Estricta (Política de Seguridad de Contenido) -->
+  <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline'; 
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob: https:;
+        media-src 'self' blob:; 
+        font-src 'self' data:;
+        connect-src 'self';
+        base-uri 'self';
+        form-action 'self';
+    ">
+
+  <!-- Precarga de Recursos Críticos con bloqueo de renderizado -->
+  <link rel="stylesheet" href="./src/css/main.css" blocking="render" fetchpriority="high">
+  <link rel="modulepreload" href="./src/js/app.js">
+
+  <!-- Favicon (SVG) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🅰️</text></svg>">
+</head>
+
+<body inputmode="none"> <!-- Prevención de teclado virtual para experiencia de juego -->
+
+  <!-- Contenedor Layout Principal (Wrapper) -->
+  <div id="app">
+    <!-- Navegación Principal / Cabecera -->
+    <header id="main-header" hidden="until-found">
+      <nav>
+        <!-- La navegación se inyectará aquí -->
+      </nav>
+    </header>
+
+    <!-- Contenedor Dinámico del Juego -->
+    <main id="game-container">
+      <!-- Estado de Carga -->
+      <dialog id="loading-dialog" open class="loading-modal">
+        <article>
+          <h2>Cargando Aventura...</h2>
+          <!-- Barra de progreso moderna -->
+          <progress></progress>
+        </article>
+      </dialog>
+
+      <!-- Objetivos de Popover (API Moderna de Popover) -->
+      <div id="settings-popover" popover>
+        <h3>Configuración</h3>
+        <p>Opciones de audio y dificultad.</p>
+      </div>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer id="main-footer">
+      <small>&copy; 2026 Aventura del Abecedario</small>
+    </footer>
+  </div>
+
+  <!-- Punto de Entrada de la Aplicación -->
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+
+</html>

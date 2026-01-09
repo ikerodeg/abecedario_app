@@ -1,0 +1,61 @@
+/* 
+  Main Entry Point
+  Architecture: ITCSS-inspired (Inverted Triangle)
+*/
+
+/* 1. Base / Settings */
+@import "./reset.css";
+@import "./tokens.css";
+
+/* 2. Objects / Layout / Utilities */
+@import "./layout.css";
+/* Will be created later if specific layout patterns needed */
+@import "./utilities.css";
+
+/* 3. Components */
+@import "./components/title.css";
+/* @import "./components/..."  (Injected dynamically or here later) */
+
+/* Global Body Styles */
+body {
+  background-color: var(--surface-1);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+
+  /* App-like feel */
+  overflow: hidden;
+  min-block-size: 100dvb;
+  display: grid;
+  place-items: center;
+}
+
+/* App Wrapper (Grid Layout) */
+#app {
+  inline-size: 100%;
+  block-size: 100dvb;
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+}
+
+#main-header {
+  grid-area: header;
+}
+
+#game-container {
+  grid-area: main;
+  position: relative;
+  /* Anchor utility context if needed */
+  overflow-y: auto;
+  /* Scrollable content inside the app shell */
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+#main-footer {
+  grid-area: footer;
+}
